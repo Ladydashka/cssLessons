@@ -1,0 +1,195 @@
+/* Сброс отступов и box-sizing для всех элементов */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Медиа не вылезает за пределы контейнера */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Формы наследуют шрифт сайта, а не системный */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Балансировка строк в заголовках (без "висячих" слов) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* Более аккуратная разбивка строк в абзацах */
+p {
+  text-wrap: pretty;
+}
+
+:root {
+  /* Цвета фона (от самого тёмного к более светлому) */
+  --bg: #09090f;
+  --bg2: #0f0f18;
+  --bg3: #16161f;
+  --bg4: #1e1e2a;
+  --bg5: #252535;
+
+  /* Границы */
+  --border: #2a2a3e;
+  --border2: #3d3d58;
+
+  /* Текст */
+  --text: #ededf5;
+  --muted: #6b6b8a;
+  --muted2: #9898b8;
+
+  /* Акцентный оранжевый (основной цвет бренда) */
+  --or: #ff6b2b;
+  --or2: #ff8c52;
+  --or3: #ffb380;
+  --od: rgba(255, 107, 43, 0.1);
+  --og: rgba(255, 107, 43, 0.22);
+
+  /* Дополнительные акценты */
+  --green: #00d97e;
+  --green2: #00b065;
+  --cyan: #22d3ee;
+  --yellow: #fbbf24;
+
+  /* Шрифты */
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Outfit', sans-serif;
+
+  /* Шкала размеров текста, rem (зависит от font-size у html) */
+  --text-2xs: 0.625rem;
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 2.75rem;
+  --text-5xl: 3rem;
+
+  /* Межстрочный интервал */
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+  --leading-loose: 1.7;
+
+  /* Насыщенность шрифта (веса Outfit, подключённые в index.html) */
+  --weight-light: 300;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Шкала отступов, 4px-сетка */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Скругления углов */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* Тени для элевации + акцентное свечение */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 20px var(--og);
+
+  /* Шкала z-index, чтобы избежать конфликтов слоёв */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  /* Максимальная ширина контента и боковые отступы контейнера */
+  --container-max: 1200px;
+  --container-padding: var(--space-4);
+}
+
+html {
+  /* 100% = размер шрифта браузера, чтобы rem зависел от настроек пользователя */
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+#root {
+  /* Растягиваем корневой контейнер на весь экран для прижатия футера и т.п. */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button,
+a {
+  cursor: pointer;
+  font-family: var(--sans);
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+}
+
+/* Видимая рамка фокуса только при навигации с клавиатуры */
+:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 2px;
+}
+
+/* Отключаем анимации для пользователей с prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hidden {
+  display: none !important;
+}
